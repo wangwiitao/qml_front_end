@@ -21,7 +21,8 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml
-        SOURCES errorlevel.h errorlevel.cpp
+        SOURCES counter.h counter.cpp
+        SOURCES counting.h counting.cpp
 
 )
 
