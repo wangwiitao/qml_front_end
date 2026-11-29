@@ -21,7 +21,6 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml
-        SOURCES randomnumber.h randomnumber.cpp
 
 )
 
