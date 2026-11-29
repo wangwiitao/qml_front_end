@@ -16,58 +16,59 @@ ApplicationWindow {
     property color reallyLight: "#e7e7e7"
     property color light: "#e0e0e0"
 
-    Counter {
-        id: counterId
+    FootBallTeam {
+        id: team1Id
+        title: "Rayon Sports"
+        coatch: "Raul Shung"
+        captain: Player {
+            name: "Captain"
+            position: "Middle Field"
+            playing: true
+        }
+
+        players: [
+            Player {
+                name: "Player1"
+                position: "Striker"
+                playing: true
+            },
+            Player {
+                name: "Player2"
+                position: "Middle Field"
+                playing: true
+            },
+            Player {
+                name: "Player3"
+                position: "Middle Field"
+                playing: true
+            },
+            Player {
+                name: "Daniel"
+                position: "None"
+                playing: false
+            }
+        ]
     }
 
-    Column {
-        anchors.centerIn: parent
-        spacing: 10
-
-        Rectangle {
-            width: 200
-            height: 200
-            radius: 20
-            color: (counterId.count >= 0) ? "green" : "red"
+    ListView {
+        anchors.fill: parent
+        model: team1Id.players
+        delegate: Rectangle {
+            width: parent.width
+            height: 50
+            border.width: 1
+            border.color: "yellowgreen"
+            color: "beige"
 
             Text {
-                id: mText
-                text: counterId.count
                 anchors.centerIn: parent
-                font.pointSize: 40
-                color: "white"
+                text: name
+                font.pointSize: 20
             }
         }
+    }
 
-        Button {
-            width: 200
-            text: "Start"
-            onClicked: {
-                counterId.start();
-            }
-        }
-        Button {
-            width: 200
-            text: "Stop"
-            onClicked: {
-                counterId.stop();
-            }
-        }
-
-        Button {
-            width: 200
-            text: "Up"
-            onClicked: {
-                counterId.counting = Counting.UP;
-            }
-        }
-
-        Button {
-            width: 200
-            text: "Down"
-            onClicked: {
-                counterId.counting = Counting.DOWN;
-            }
-        }
+    Component.onCompleted: function () {
+        console.log("We have " + team1Id.players.length + " players in team " + team1Id.title);
     }
 }

@@ -21,6 +21,8 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml
+        SOURCES player.h player.cpp
+        SOURCES footballteam.h footballteam.cpp
      
 
 )
