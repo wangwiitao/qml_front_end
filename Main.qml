@@ -20,14 +20,13 @@ ApplicationWindow {
     ListView {
         id: mListView
         anchors.fill: parent
-        model : personModel
-        // model: modelId
+        model: myModel
         delegate: Rectangle {
             height: 90
             radius: 10
             color: "gray"
             border.color: "cyan"
-            width: root.width
+            width: parent.width
             RowLayout {
                 anchors.fill: parent
                 anchors.margins: 20
@@ -37,6 +36,10 @@ ApplicationWindow {
                     background: Rectangle {
                         color: "white"
                     }
+
+                    onEditingFinished: {
+                        Wrapper.setNames(index, text);
+                    }
                 }
                 SpinBox {
                     editable: true
@@ -44,6 +47,12 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     background: Rectangle {
                         color: "white"
+                    }
+
+                    onValueChanged: {
+                        if (value === model.age) {} else {
+                            Wrapper.setAge(index, value);
+                        }
                     }
                 }
                 Rectangle {
@@ -55,27 +64,14 @@ ApplicationWindow {
         }
     }
 
-    ListModel {
-        id: modelId
-        ListElement {
-            names: "Daniel Sten"
-            favoriteColor: "blue"
-            age: 10
-        }
-        ListElement {
-            names: "Stevie Wongers"
-            favoriteColor: "cyan"
-            age: 23
-        }
-        ListElement {
-            names: "Nicholai Ven"
-            favoriteColor: "red"
-            age: 33
-        }
-        ListElement {
-            names: "William Glen"
-            favoriteColor: "yellowgreen"
-            age: 45
+    Button {
+        id: mButton
+        width: parent.width
+        anchors.bottom: parent.bottom
+        height: 50
+        text: "Add Person"
+        onClicked: {
+            Wrapper.addPerson();
         }
     }
 }

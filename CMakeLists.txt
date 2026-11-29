@@ -21,7 +21,7 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml
-    SOURCES person.h person.cpp
+    SOURCES person.h person.cpp objectlistwrapper.h objectlistwrapper.cpp
 
 )
 
