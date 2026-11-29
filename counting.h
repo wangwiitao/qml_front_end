@@ -2,14 +2,25 @@
 #define COUNTING_H
 
 #include <QObject>
+#include <QtQml>
 
 class Counting : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("Can't do this")
 public:
-    explicit Counting(QObject *parent = nullptr);
+    enum CountDirection {
+        UP,
+        DOWN
+    };
+
+    Q_ENUM(CountDirection)
 
 signals:
+
+private:
+    explicit Counting(QObject *parent = nullptr);
 };
 
 #endif // COUNTING_H
