@@ -21,7 +21,7 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml
-        SOURCES timer.h timer.cpp person.h person.cpp timerattached.h timerattached.cpp
+        SOURCES randomnumber.h randomnumber.cpp
 
 )
 
