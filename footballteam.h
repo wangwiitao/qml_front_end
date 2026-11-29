@@ -3,8 +3,8 @@
 
 #include <QObject>
 #include <QVector>
-#include <QtQml>
 #include <QQmlListProperty>
+#include <QtQml>
 #include <player.h>
 
 class FootBallTeam : public QObject
@@ -17,6 +17,7 @@ class FootBallTeam : public QObject
     Q_PROPERTY(Player * captain READ captain WRITE setCaptain NOTIFY captainChanged)
     Q_PROPERTY(QQmlListProperty<Player> players READ players  NOTIFY playersChanged)
 
+    Q_CLASSINFO("DefaultProperty","players")
 
 
 
@@ -45,12 +46,18 @@ signals:
     void captainChanged(Player * captain);
     void playersChanged();
 
+
+
+
 private:
     //Callback Methods
     static void appendPlayer(QQmlListProperty<Player>*, Player*);
     static qsizetype playerCount(QQmlListProperty<Player>*);
     static Player* player(QQmlListProperty<Player>*, qsizetype);
     static void clearPlayers(QQmlListProperty<Player>*);
+
+
+
 
     QString m_title;
     QString m_coatch;

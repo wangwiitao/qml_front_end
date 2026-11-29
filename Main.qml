@@ -50,9 +50,41 @@ ApplicationWindow {
         ]
     }
 
+    FootBallTeam {
+        id: team2
+        title: "APR"
+        coatch: "Coatch Name"
+        captain: Striker {
+            name: "Captain"
+            position: "Middle Field"
+            playing: true
+        }
+
+        Defender {
+            name: "Player4"
+            position: "Middle Field"
+            playing: true
+        }
+        Striker {
+            name: "Player5"
+            position: "Middle Field"
+            playing: true
+        }
+        Defender {
+            name: "Player6"
+            position: "Middle Field"
+            playing: true
+        }
+        Striker {
+            name: "Daniel2"
+            position: "None"
+            playing: false
+        }
+    }
+
     ListView {
         anchors.fill: parent
-        model: team1.players
+        model: team2.players
         delegate: Rectangle {
             width: parent.width
             height: 50
@@ -69,6 +101,6 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
-        console.log("We have :" + team1.players.length + " players in the team " + team1.title);
+        console.log("We have :" + team2.players.length + " players in the team " + team2.title);
     }
 }
