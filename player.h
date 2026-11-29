@@ -22,6 +22,8 @@ public:
     void setPlaying(bool playing);
     void setPosition(QString position);
 
+    Q_INVOKABLE virtual void play() = 0 ;//Pure virtual class : You can not create objects from this class
+
 signals:
     void nameChanged(QString name);
     void playingChanged(bool playing);

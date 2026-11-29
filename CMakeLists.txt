@@ -23,6 +23,8 @@ qt_add_qml_module(appcontext
         Main.qml
         SOURCES player.h player.cpp
         SOURCES footballteam.h footballteam.cpp
+        SOURCES striker.h striker.cpp
+        SOURCES defender.h defender.cpp
      
 
 )

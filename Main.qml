@@ -17,32 +17,32 @@ ApplicationWindow {
     property color light: "#e0e0e0"
 
     FootBallTeam {
-        id: team1Id
+        id: team1
         title: "Rayon Sports"
-        coatch: "Raul Shung"
-        captain: Player {
+        coatch: "Coatch Name"
+        captain: Striker {
             name: "Captain"
             position: "Middle Field"
             playing: true
         }
 
         players: [
-            Player {
+            Defender {
                 name: "Player1"
-                position: "Striker"
+                position: "Middle Field"
                 playing: true
             },
-            Player {
+            Striker {
                 name: "Player2"
                 position: "Middle Field"
                 playing: true
             },
-            Player {
+            Defender {
                 name: "Player3"
                 position: "Middle Field"
                 playing: true
             },
-            Player {
+            Striker {
                 name: "Daniel"
                 position: "None"
                 playing: false
@@ -52,7 +52,7 @@ ApplicationWindow {
 
     ListView {
         anchors.fill: parent
-        model: team1Id.players
+        model: team1.players
         delegate: Rectangle {
             width: parent.width
             height: 50
@@ -68,7 +68,7 @@ ApplicationWindow {
         }
     }
 
-    Component.onCompleted: function () {
-        console.log("We have " + team1Id.players.length + " players in team " + team1Id.title);
+    Component.onCompleted: {
+        console.log("We have :" + team1.players.length + " players in the team " + team1.title);
     }
 }

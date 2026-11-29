@@ -3,8 +3,8 @@
 
 #include <QObject>
 #include <QVector>
-#include <QQmlListProperty>
 #include <QtQml>
+#include <QQmlListProperty>
 #include <player.h>
 
 class FootBallTeam : public QObject
@@ -16,6 +16,9 @@ class FootBallTeam : public QObject
     Q_PROPERTY(QString coatch READ coatch WRITE setCoatch NOTIFY coatchChanged)
     Q_PROPERTY(Player * captain READ captain WRITE setCaptain NOTIFY captainChanged)
     Q_PROPERTY(QQmlListProperty<Player> players READ players  NOTIFY playersChanged)
+
+
+
 
 public:
     explicit FootBallTeam(QObject *parent = nullptr);
