@@ -22,11 +22,7 @@ qt_add_qml_module(appcontext
     QML_FILES
         Main.qml
         SOURCES player.h player.cpp
-        SOURCES footballteam.h footballteam.cpp
-        SOURCES striker.h striker.cpp
-        SOURCES defender.h defender.cpp
-        SOURCES playerdetails.h playerdetails.cpp
-     
+        SOURCES timer.h timer.cpp person.h person.cpp timerattached.h timerattached.cpp
 
 )
 
