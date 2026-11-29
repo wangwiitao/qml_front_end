@@ -24,6 +24,11 @@ ApplicationWindow {
             name: "Captain"
             position: "Middle Field"
             playing: true
+            details {
+                height: 178
+                weight: 76
+                speed: 76
+            }
         }
 
         players: [
@@ -31,11 +36,20 @@ ApplicationWindow {
                 name: "Player1"
                 position: "Middle Field"
                 playing: true
+                details {
+                    height: 333
+                    weight: 76
+                    speed: 76
+                }
             },
             Striker {
                 name: "Player2"
                 position: "Middle Field"
                 playing: true
+
+                details.height: 222
+                details.weight: 67
+                details.speed: 77
             },
             Defender {
                 name: "Player3"
@@ -84,7 +98,7 @@ ApplicationWindow {
 
     ListView {
         anchors.fill: parent
-        model: team2.players
+        model: team1.players
         delegate: Rectangle {
             width: parent.width
             height: 50
@@ -101,6 +115,7 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
-        console.log("We have :" + team2.players.length + " players in the team " + team2.title);
+        console.log(team1.players[0].details.height);
+        //console.log("We have :" + team2.players.length + " players in the team "+ team2.title)
     }
 }

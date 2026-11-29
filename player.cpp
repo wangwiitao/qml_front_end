@@ -46,3 +46,8 @@ void Player::setPosition(QString position)
     m_position = position;
     emit positionChanged(m_position);
 }
+
+PlayerDetails *Player::details()
+{
+    return &m_details;
+}
