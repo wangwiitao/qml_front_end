@@ -1,41 +1,81 @@
+#include <QDebug>
 #include "personmodel.h"
 
-PersonModel::PersonModel(QObject *parent)
-    : QAbstractListModel{parent}
+PersonModel::PersonModel(QObject *parent) : QAbstractListModel(parent),
+    m_dataSource(nullptr),
+    m_signalConnected(false)
 {
-    addPerson(new Person("Jamie Lannister","red",33));
-    addPerson(new Person("Marry Lane","cyan",26));
-    addPerson(new Person("Steve Moors","yellow",44));
-    addPerson(new Person("Victor Trunk","dodgerblue",30));
-    addPerson(new Person("Ariel Geeny","blue",33));
-    addPerson(new Person("Knut Vikran","lightblue",26));
+    setDataSource(new DataSource(this));
 }
 
 int PersonModel::rowCount(const QModelIndex &parent) const
 {
     Q_UNUSED(parent)
-    return mPersons.size();
+    return m_dataSource->dataItems().size();
 }
 
 QVariant PersonModel::data(const QModelIndex &index, int role) const
 {
-
-    if (index.row() < 0 || index.row() >= mPersons.count())
+    if (index.row() < 0 || index.row() >= m_dataSource->dataItems().size())
         return QVariant();
     //The index is valid
-    Person * person = mPersons[index.row()];
-
-    if(role == NamesRole){
+    Person * person = m_dataSource->dataItems().at(index.row());
+    if( role == NamesRole)
         return person->names();
-    }
-    if(role == FavoriteColorRole){
+    if( role == FavoriteColorRole)
         return person->favoriteColor();
-    }
-    if(role == AgeRole){
+    if( role == AgeRole)
         return person->age();
-    }
-    return QVariant();
+     return QVariant();
+}
 
+bool PersonModel::setData(const QModelIndex &index, const QVariant &value, int role)
+{
+    Person * person = m_dataSource->dataItems().at(index.row());
+    bool somethingChanged = false;
+
+    switch (role) {
+    case NamesRole:
+    {
+        if( person->names()!= value.toString()){
+            qDebug() << "Changing names for " << person->names();
+            person->setNames(value.toString());
+            somethingChanged = true;
+        }
+    }
+        break;
+    case FavoriteColorRole:
+    {
+        if( person->favoriteColor()!= value.toString()){
+            qDebug() << "Changing color for " << person->names();
+            person->setFavoriteColor(value.toString());
+            somethingChanged = true;
+        }
+    }
+        break;
+    case AgeRole:
+    {
+        if( person->age()!= value.toInt()){
+            qDebug() << "Changing age for " << person->names();
+            person->setAge(value.toInt());
+            somethingChanged = true;
+        }
+    }
+
+    }
+
+    if( somethingChanged){
+        emit dataChanged(index,index,QVector<int>() << role);
+        return true;
+    }
+    return false;
+}
+
+Qt::ItemFlags PersonModel::flags(const QModelIndex &index) const
+{
+    if (!index.isValid())
+        return Qt::NoItemFlags;
+    return Qt::ItemIsEditable;
 }
 
 QHash<int, QByteArray> PersonModel::roleNames() const
@@ -47,86 +87,55 @@ QHash<int, QByteArray> PersonModel::roleNames() const
     return roles;
 }
 
-Qt::ItemFlags PersonModel::flags(const QModelIndex &index) const
+void PersonModel::addPerson(const QString &names, const QString &favoriteColor, const int &age)
 {
-    if (!index.isValid())
-        return Qt::NoItemFlags;
-    return Qt::ItemIsEditable;
+    Person * person = new Person(this);
+    person->setNames(names);
+    person->setFavoriteColor(favoriteColor);
+    person->setAge(age);
+
+    m_dataSource->addPerson(person);
 }
 
-bool PersonModel::setData(const QModelIndex &index, const QVariant &value, int role)
+void PersonModel::removeLastItem()
 {
-    Person* person = mPersons[index.row()]; // The person to edit
-    bool somethingChanged{false};
-
-    switch (role) {
-    case NamesRole:
-    {
-        if( person->names()!= value.toString()){
-            qDebug() << "Changing names for " << person->names();
-            person->setNames(value.toString());
-            somethingChanged = true;
-        }
-    }
-    break;
-    case FavoriteColorRole:
-    {
-        if( person->favoriteColor()!= value.toString()){
-            qDebug() << "Changing color for " << person->names();
-            person->setFavoriteColor(value.toString());
-            somethingChanged = true;
-        }
-    }
-    break;
-    case AgeRole:
-    {
-        if( person->age()!= value.toInt()){
-            qDebug() << "Changing age for " << person->names();
-            person->setAge(value.toInt());
-            somethingChanged = true;
-        }
-    }
-
-    }
-    if(somethingChanged){
-        emit dataChanged(index,index, QVector<int>() << role);
-        return true;
-    }
-    return false;
-
+    m_dataSource->removePerson(m_dataSource->personCount()-1);
 }
 
-
-void PersonModel::addPerson(Person* person)
+DataSource *PersonModel::dataSource() const
 {
-    const int index = mPersons.size();
-    beginInsertRows(QModelIndex(),index,index);//Tell the model that you are about to add data
-    mPersons.append(person);
-    endInsertRows();
+    return m_dataSource;
 }
 
-void PersonModel::addPerson()
+void PersonModel::setDataSource(DataSource *dataSource)
 {
-    Person *person = new Person("Added Person","yellowgreen",45,this);
-    addPerson(person);
-}
+    beginResetModel();
 
-void PersonModel::addPerson(const QString &names, const int &age)
-{
-    Person *person=new Person(names,"yellowgreen",age);
-    addPerson(person);
-}
+    if( m_dataSource && m_signalConnected)
+        m_dataSource->disconnect(this);
 
-void PersonModel::removePerson(int index)
-{
-    beginRemoveRows(QModelIndex(),index,index);
-    mPersons.removeAt(index);
-    endRemoveRows();
+    m_dataSource = dataSource;
 
-}
+    connect(m_dataSource,&DataSource::prePersonAdded,this,[=](){
+        const int index = m_dataSource->dataItems().size();
+        beginInsertRows(QModelIndex(),index,index);
+    });
 
-void PersonModel::removeLastPerson()
-{
-    removePerson(mPersons.size()-1);
+    connect(m_dataSource,&DataSource::postPersonAdded,this,[=](){
+        endInsertRows();
+    });
+
+    connect(m_dataSource,&DataSource::prePersonRemoved,this,[=](int index){
+       beginRemoveRows(QModelIndex(), index, index);
+    });
+
+    connect(m_dataSource,&DataSource::postPersonRemoved,this,[=](){
+       endRemoveRows();
+    });
+
+    m_signalConnected = true;
+
+    endResetModel();
+
 }
 

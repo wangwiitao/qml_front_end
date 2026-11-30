@@ -17,8 +17,7 @@ Item {
 
         x: (parent.width - width) / 2
         y: (parent.height - height) / 2
-
-        width: parent.width/2 //Breaks the binding loop introduced in Qt 5.12.
+        width: parent.width/2
         parent: Overlay.overlay
 
         focus: true

@@ -9,6 +9,7 @@ Person::Person(QObject *parent) : QObject(parent)
 Person::Person(const QString &names, const QString &favoritecolor, const int &age, QObject *parent):
     QObject(parent),m_names(names),m_favoriteColor(favoritecolor),m_age(age)
 {
+
 }
 
 QString Person::names() const

@@ -21,7 +21,7 @@ qt_add_qml_module(appcontext
     URI context
     QML_FILES
         Main.qml InputDialog.qml
-    SOURCES person.h person.cpp personmodel.h personmodel.cpp
+    SOURCES person.h person.cpp personmodel.h personmodel.cpp datasource.h datasource.cpp
 
 )
 

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Dialogs
+
 // import context
 
 ApplicationWindow {
@@ -109,7 +110,7 @@ ApplicationWindow {
                     onInputDialogAccepted: {
                         console.log("Here in main, dialog accepted");
                         console.log(" names : " + personNames + " age :" + personAge);
-                        modelId.addPerson(personNames, personAge);
+                        modelId.addPerson(personNames, personAge, "yellowgreen");
                     }
                 }
             }
@@ -118,7 +119,7 @@ ApplicationWindow {
                 height: 50
                 text: "Remove Last"
                 onClicked: {
-                    modelId.removeLastPerson();
+                    modelId.removeLastItem();
                 }
             }
         }
