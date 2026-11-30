@@ -2,14 +2,15 @@
 #include "person.h"
 
 Person::Person(QObject *parent) : QObject(parent)
+ ,m_names("None"),m_favoriteColor("none"),m_age(0)
 {
-
+qDebug() << "Creatign person object for " << m_names;
 }
 
 Person::Person(const QString &names, const QString &favoritecolor, const int &age, QObject *parent):
     QObject(parent),m_names(names),m_favoriteColor(favoritecolor),m_age(age)
 {
-
+   qDebug() << "Creatign person object for " << m_names;
 }
 
 QString Person::names() const

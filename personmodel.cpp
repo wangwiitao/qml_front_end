@@ -1,11 +1,11 @@
+
 #include <QDebug>
 #include "personmodel.h"
 
 PersonModel::PersonModel(QObject *parent) : QAbstractListModel(parent),
-    m_dataSource(nullptr),
     m_signalConnected(false)
 {
-    setDataSource(new DataSource(this));
+    setDataSource( new DataSource(this));
 }
 
 int PersonModel::rowCount(const QModelIndex &parent) const
@@ -26,7 +26,7 @@ QVariant PersonModel::data(const QModelIndex &index, int role) const
         return person->favoriteColor();
     if( role == AgeRole)
         return person->age();
-     return QVariant();
+    return QVariant();
 }
 
 bool PersonModel::setData(const QModelIndex &index, const QVariant &value, int role)
@@ -87,6 +87,20 @@ QHash<int, QByteArray> PersonModel::roleNames() const
     return roles;
 }
 
+DataSource *PersonModel::dataSource() const
+{
+    return m_dataSource;
+}
+
+QQmlListProperty<Person> PersonModel::persons()
+{
+    return QQmlListProperty<Person>(this, this,
+                                    &PersonModel::appendPerson,
+                                    &PersonModel::personCount,
+                                    &PersonModel::person,
+                                    &PersonModel::clearPersons);
+}
+
 void PersonModel::addPerson(const QString &names, const QString &favoriteColor, const int &age)
 {
     Person * person = new Person(this);
@@ -102,13 +116,30 @@ void PersonModel::removeLastItem()
     m_dataSource->removePerson(m_dataSource->personCount()-1);
 }
 
-DataSource *PersonModel::dataSource() const
+void PersonModel::appendPerson(QQmlListProperty<Person> * list, Person * person)
 {
-    return m_dataSource;
+    reinterpret_cast<PersonModel *> (list->data)->dataSource()->addPerson(person);
+}
+
+qsizetype PersonModel::personCount(QQmlListProperty<Person> * list)
+{
+    return reinterpret_cast<PersonModel *> (list->data)->dataSource()->personCount();
+}
+
+Person *PersonModel::person(QQmlListProperty<Person> * list, qsizetype index)
+{
+    return reinterpret_cast<PersonModel *> (list->data)->dataSource()->personAt(index);
+}
+
+void PersonModel::clearPersons(QQmlListProperty<Person> * list)
+{
+    reinterpret_cast<PersonModel *> (list->data)->dataSource()->clearPersons();
 }
 
 void PersonModel::setDataSource(DataSource *dataSource)
 {
+
+
     beginResetModel();
 
     if( m_dataSource && m_signalConnected)
@@ -126,14 +157,16 @@ void PersonModel::setDataSource(DataSource *dataSource)
     });
 
     connect(m_dataSource,&DataSource::prePersonRemoved,this,[=](int index){
-       beginRemoveRows(QModelIndex(), index, index);
+        beginRemoveRows(QModelIndex(), index, index);
     });
 
     connect(m_dataSource,&DataSource::postPersonRemoved,this,[=](){
-       endRemoveRows();
+        endRemoveRows();
     });
 
+
     m_signalConnected = true;
+
 
     endResetModel();
 

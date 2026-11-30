@@ -17,7 +17,12 @@ public:
     Q_INVOKABLE void addPerson(const QString & names,const int & age);
     Q_INVOKABLE void removePerson(int index);
     Q_INVOKABLE void removeLastPerson();
+
     int personCount();
+
+    Person * personAt(int index);
+
+    void clearPersons();
 
 signals:
     void prePersonAdded();

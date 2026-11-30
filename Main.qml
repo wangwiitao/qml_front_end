@@ -19,21 +19,57 @@ ApplicationWindow {
     property color reallyLight: "#e7e7e7"
     property color light: "#e0e0e0"
 
+    PersonModel {
+        id: modelId
+        /*
+        Person{
+            names: "Steve Barker"
+            favoriteColor: "blue"
+            age : 34
+        }
+        Person{
+            names: "John Snow"
+            favoriteColor: "yellow"
+            age : 33
+        }
+        Person{
+            names: "Daniel Gakwaya"
+            favoriteColor: "green"
+            age : 23
+        }
+        */
+
+        persons: [
+            Person {
+                names: "Daniel Gakwaya"
+                favoriteColor: "yellow"
+                age: 34
+            },
+            Person {
+                names: "Gwiza Luna"
+                favoriteColor: "blue"
+                age: 1
+            },
+            Person {
+                names: "Steve Barker"
+                favoriteColor: "yellowgreen"
+                age: 22
+            }
+        ]
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        PersonModel {
-            id: modelId
-        }
-
         ListView {
             id: mListView
             Layout.fillWidth: true
             Layout.fillHeight: true
+
             model: modelId
             delegate: Rectangle {
                 height: 90
                 radius: 10
-                color: "gray"
+                color: "gray"// Can also do modelData.favoriteColor directly but adding model makes it clear where the data is coming from. More readable
                 border.color: "cyan"
                 width: root.width
                 RowLayout {
@@ -66,13 +102,13 @@ ApplicationWindow {
                             model.age = value;
                         }
                         Component.onCompleted: {
-                            mSpinbox.value = age;
+                            mSpinbox.value = model.age;
                         }
                     }
                     Rectangle {
                         width: 50
                         height: 50
-                        color: favoriteColor
+                        color: model.favoriteColor
                         MouseArea {
                             anchors.fill: parent
                             ColorDialog {
@@ -98,6 +134,7 @@ ApplicationWindow {
 
         RowLayout {
             width: parent.width
+
             Button {
                 Layout.fillWidth: true
                 height: 50
@@ -110,7 +147,7 @@ ApplicationWindow {
                     onInputDialogAccepted: {
                         console.log("Here in main, dialog accepted");
                         console.log(" names : " + personNames + " age :" + personAge);
-                        modelId.addPerson(personNames, personAge, "yellowgreen");
+                        modelId.addPerson(personNames, "yellowgreen", personAge);
                     }
                 }
             }
