@@ -10,6 +10,7 @@ class Person : public QObject
     Q_PROPERTY(QString favoriteColor READ favoriteColor WRITE setFavoriteColor NOTIFY favoriteColorChanged)
     Q_PROPERTY(int age READ age WRITE setAge NOTIFY ageChanged)
 
+
 public:
     explicit Person(QObject *parent = nullptr);
     Person(const QString &names, const QString &favoritecolor,const int &age , QObject * parent = nullptr);
@@ -22,13 +23,19 @@ public:
     void setAge(int age);
 
 signals:
+
     void namesChanged(QString names);
+
     void favoriteColorChanged(QString favoriteColor);
+
     void ageChanged(int age);
+
 
 private:
     QString m_names;
+
     QString m_favoriteColor;
+
     int m_age;
 };
 
