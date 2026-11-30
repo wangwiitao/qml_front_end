@@ -2,19 +2,29 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
-#include "objectlistwrapper.h"
+
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     QQuickStyle::setStyle("Material");
 
-    ObjectListWrapper wrapper;
+    QQmlApplicationEngine engine;
 
-    if (!wrapper.initialize(&app))
-    {
-        return -1;
-    }
+    QObject::connect(
+        &engine,
+        &QQmlApplicationEngine::objectCreationFailed, &app,
+        []()
+        { QCoreApplication::exit(-1); },
+        Qt::QueuedConnection);
+    engine.loadFromModule("context", "Main");
+
+    // ObjectListWrapper wrapper;
+
+    // if (!wrapper.initialize(&app))
+    // {
+    //     return -1;
+    // }
 
     return QGuiApplication::exec();
 }

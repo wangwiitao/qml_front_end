@@ -1,3 +1,4 @@
+#include <QDebug>
 #include "person.h"
 
 Person::Person(QObject *parent) : QObject(parent)
@@ -8,7 +9,6 @@ Person::Person(QObject *parent) : QObject(parent)
 Person::Person(const QString &names, const QString &favoritecolor, const int &age, QObject *parent):
     QObject(parent),m_names(names),m_favoriteColor(favoritecolor),m_age(age)
 {
-
 }
 
 QString Person::names() const
@@ -37,6 +37,7 @@ void Person::setNames(QString names)
 
 void Person::setFavoriteColor(QString favoriteColor)
 {
+    qDebug() << "Favorite color called";
     if (m_favoriteColor == favoriteColor)
         return;
 

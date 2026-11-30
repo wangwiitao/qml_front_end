@@ -20,8 +20,8 @@ qt_add_executable(appcontext
 qt_add_qml_module(appcontext
     URI context
     QML_FILES
-        Main.qml
-    SOURCES person.h person.cpp objectlistwrapper.h objectlistwrapper.cpp
+        Main.qml InputDialog.qml
+    SOURCES person.h person.cpp personmodel.h personmodel.cpp
 
 )
 

@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import context
+import QtQuick.Dialogs
+// import context
 
 ApplicationWindow {
     id: root
@@ -17,61 +18,109 @@ ApplicationWindow {
     property color reallyLight: "#e7e7e7"
     property color light: "#e0e0e0"
 
-    ListView {
-        id: mListView
+    ColumnLayout {
         anchors.fill: parent
-        model: myModel
-        delegate: Rectangle {
-            height: 90
-            radius: 10
-            color: "gray"
-            border.color: "cyan"
-            width: parent.width
-            RowLayout {
-                anchors.fill: parent
-                anchors.margins: 20
-                TextField {
-                    text: names
-                    Layout.fillWidth: true
-                    background: Rectangle {
-                        color: "white"
+        PersonModel {
+            id: modelId
+        }
+
+        ListView {
+            id: mListView
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            model: modelId
+            delegate: Rectangle {
+                height: 90
+                radius: 10
+                color: "gray"
+                border.color: "cyan"
+                width: root.width
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 20
+
+                    TextField {
+                        text: names
+                        Layout.fillWidth: true
+                        background: Rectangle {
+                            color: "white"
+                        }
+
+                        onEditingFinished: {
+                            console.log("Editing finished, new text is :" + text + " at index :" + index);
+                            model.names = text; //The roles here are defined in model class
+
+                        }
                     }
 
-                    onEditingFinished: {
-                        Wrapper.setNames(index, text);
-                    }
-                }
-                SpinBox {
-                    editable: true
-                    value: age
-                    Layout.fillWidth: true
-                    background: Rectangle {
-                        color: "white"
-                    }
+                    SpinBox {
+                        id: mSpinbox
+                        editable: true
+                        Layout.fillWidth: true
+                        background: Rectangle {
+                            color: "white"
+                        }
 
-                    onValueChanged: {
-                        if (value === model.age) {} else {
-                            Wrapper.setAge(index, value);
+                        onValueChanged: {
+                            model.age = value;
+                        }
+                        Component.onCompleted: {
+                            mSpinbox.value = age;
+                        }
+                    }
+                    Rectangle {
+                        width: 50
+                        height: 50
+                        color: favoriteColor
+                        MouseArea {
+                            anchors.fill: parent
+                            ColorDialog {
+                                id: colorDialog
+                                title: "Please choose a color"
+                                onAccepted: {
+                                    console.log("You chose: " + colorDialog.selectedColor);
+                                    model.favoriteColor = colorDialog.selectedColor;
+                                }
+                                onRejected: {
+                                    console.log("Canceled");
+                                }
+                            }
+
+                            onClicked: {
+                                colorDialog.open();
+                            }
                         }
                     }
                 }
-                Rectangle {
-                    width: 50
-                    height: 50
-                    color: favoriteColor
-                }
             }
         }
-    }
 
-    Button {
-        id: mButton
-        width: parent.width
-        anchors.bottom: parent.bottom
-        height: 50
-        text: "Add Person"
-        onClicked: {
-            Wrapper.addPerson();
+        RowLayout {
+            width: parent.width
+            Button {
+                Layout.fillWidth: true
+                height: 50
+                text: "Add Person"
+                onClicked: {
+                    input.openDialog();
+                }
+                InputDialog {
+                    id: input
+                    onInputDialogAccepted: {
+                        console.log("Here in main, dialog accepted");
+                        console.log(" names : " + personNames + " age :" + personAge);
+                        modelId.addPerson(personNames, personAge);
+                    }
+                }
+            }
+            Button {
+                Layout.fillWidth: true
+                height: 50
+                text: "Remove Last"
+                onClicked: {
+                    modelId.removeLastPerson();
+                }
+            }
         }
     }
 }

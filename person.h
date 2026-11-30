@@ -25,17 +25,13 @@ public:
 signals:
 
     void namesChanged(QString names);
-
     void favoriteColorChanged(QString favoriteColor);
-
     void ageChanged(int age);
 
 
 private:
     QString m_names;
-
     QString m_favoriteColor;
-
     int m_age;
 };
 
